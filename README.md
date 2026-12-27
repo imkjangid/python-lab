@@ -27,7 +27,7 @@ uv run mypy --strict lab0_decorators_async
 
 | Done | Lab | Topic | Scope & Verification | Hours |
 | :---: | :--- | :--- | :--- | :---: |
-| ⬜ | `lab0_decorators_async` | Async & Decorators | `functools.wraps`, parameterized retry wrappers, generator teardown, `asyncio.gather` vs sequential timing, `to_thread` offloading, `Annotated`, exception chaining. | 6 |
+| ✅ | `lab0_decorators_async` | Async & Decorators | `functools.wraps`, parameterized retry wrappers, generator teardown, `asyncio.gather` vs sequential timing, `to_thread` offloading, `Annotated`, exception chaining. | 6 |
 | ⬜ | `lab1_scope` | Scope & Closures | LEGB resolution edge cases, `UnboundLocalError`, `global`/`nonlocal`, closure cell inspection, late-binding loop captures, `locals()`/`globals()` mutability. | 4 |
 | ⬜ | `lab2_memory` | Memory & GC | `sys.getrefcount` tracking, cyclic garbage collection via `gc`, `WeakValueDictionary`, `weakref.finalize`, string interning and small-int caching. | 6 |
 | ⬜ | `lab3_dataclasses` | Dataclasses & Profiling | Mutable defaults, `frozen=True` shallow immutability, `__post_init__` invariants, `slots=True` inheritance pitfalls, `tracemalloc` memory benchmarks. | 4 |
@@ -53,7 +53,7 @@ Where a lab asks for a type error on purpose, I note the `mypy` message and then
 ## `NOTES.md`
 
 ```markdown
-# Lab N: topic
+# Experiment N: topic
 **Broke:** what I did
 **Error:** the exact message
 **Why:** the reason, in my words

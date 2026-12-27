@@ -35,3 +35,29 @@ FUNCTION stream_db_rows():
         YIELD {"id": 2, "status": "pending"}
     FINALLY:
         PRINT "CLOSE_CONNECTION"
+
+# 4. Async I/O & Concurrency (`async_demo.py`)
+
+ASYNC FUNCTION fetch_api_data(name, delay):
+    PRINT f"[{name}] Request started"
+    AWAIT asyncio.sleep(delay)              # Non-blocking wait
+    PRINT f"[{name}] Request finished"
+    RETURN f"{name}-data"
+
+FUNCTION blocking_disk_read(file_name, delay):
+    PRINT f"[{file_name}] Disk read started (blocking)"
+    time.sleep(delay)                       # Blocking sync wait
+    PRINT f"[{file_name}] Disk read finished"
+    RETURN f"{file_name}-content"
+
+ASYNC FUNCTION main():
+    start = time.perf_counter()
+    results = AWAIT asyncio.gather(
+        fetch_api_data("users_api", 1.0),
+        fetch_api_data("orders_api", 1.0),
+        asyncio.to_thread(blocking_disk_read, "report.csv", 1.0),
+    )
+    elapsed = time.perf_counter() - start
+    PRINT results
+    PRINT f"Total time: {elapsed:.2f}s"
+    RETURN list(results)
